@@ -3,11 +3,11 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Card from "../components/Card";
 export default function Home() {
-  const [search,setSearch]=useState("");
+  const [search, setSearch] = useState("");
   const [foodCat, setFoodCat] = useState([]);
   const [foodItem, setFoodItem] = useState([]);
   const loadData = async () => {
-    let response = await fetch("http://localhost:5000/api/foodData", {
+    let response = await fetch("http://localhost:4000/api/foodData", {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     });
@@ -28,12 +28,12 @@ export default function Home() {
         <div className="carousel-inner" id='carousel'>
           <div className="carousel-caption d-none d-md-block" style={{ zIndex: "10" }}>
             <div className="d-flex justify-cpntent-center">
-              <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" value={search} onChange={(e)=>{setSearch(e.target.value)}} />
+              <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" value={search} onChange={(e) => { setSearch(e.target.value) }} />
               {/* <button className="btn btn-outline-success text-white bg-success" type="submit">Search</button> */}
             </div>
           </div>
           <div className="carousel-item active">
-            <img src="https://loremflickr.com/900/700/pizza" className="d-block w-100" style={{ filter: "brightness(30%)" }} alt="https://source.unsplash.com/random/300x300/?pizza" />
+            <img src="https://vegplatter.in/files/public/images/partner/catalog/272/Mix.-Veg.-Pizza.jpg" className="d-block w-100" style={{ filter: "brightness(30%)" }} alt="https://source.unsplash.com/random/300x300/?pizza" />
           </div> <div className="carousel-item">
             <img src="https://loremflickr.com/900/700/cake" className="d-block w-100" style={{ filter: "brightness(30%)" }} alt="https://source.unsplash.com/random/300x300/?" />
           </div>
@@ -60,12 +60,12 @@ export default function Home() {
                 </div>
                 <hr />
 
-                {foodItem.length > 0 ? foodItem.filter((item) => (item.CategoryName === data.CategoryName)&&(item.name.toLowerCase().includes(search.toLocaleLowerCase()))).map(filterItems => {
+                {foodItem.length > 0 ? foodItem.filter((item) => (item.CategoryName === data.CategoryName) && (item.name.toLowerCase().includes(search.toLocaleLowerCase()))).map(filterItems => {
                   return (
                     <div key={filterItems._id} className="col-12 col-md-6 col-lg-3">
                       <Card foodItem={filterItems}
                         options={filterItems.options[0]}
-                        ></Card>
+                      ></Card>
                     </div>
                   )
                 }

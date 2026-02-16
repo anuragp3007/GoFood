@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
-const mongoURI = 'mongodb+srv://anuragp3007:Anuragp782@gofood.2kpv0x8.mongodb.net/gofood?appName=gofood'
+const mongoURI = process.env.mongoURI;
 const mongoDB = async () => {
     try {
-        await mongoose.connect(mongoURI, { useNewUrlParser: true });
+        await mongoose.connect(mongoURI);
         console.log('MongoDB connected');
 
 

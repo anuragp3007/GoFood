@@ -10,11 +10,7 @@ export default function Cart() {
             </div>
         )
     }
-    // const handleRemove = (index)=>{
-    //   console.log(index)
-    //   dispatch({type:"REMOVE",index:index})
-    // }
-
+ 
     const handleCheckOut = async () => {
         let userEmail = localStorage.getItem("userEmail");
         // ensure user is logged in (email present)
@@ -26,7 +22,7 @@ export default function Cart() {
 
         try {
             // console.log(data,localStorage.getItem("userEmail"),new Date())
-            const response = await fetch("http://localhost:5000/api/orderData", {
+            const response = await fetch("http://localhost:4000/api/orderData", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

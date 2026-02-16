@@ -1,15 +1,14 @@
 const express = require('express')
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') })
 const app = express()
-const port = 5000
+const port = process.env.PORT || 5000;
 const mongoDB = require('./db')
 
-app.use((req,res,next)=>{
-    res.setHeader("Access-Control-Allow-Origin","http://localhost:3000");
-    res.header("Access-Control-Allow-Headers","Origin, X-Requested-With, Content-Type, Accept");
-    next(); 
-})
-app.get('/', (req, res) => {
-    res.send('Hello World!')
+app.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", "http://localhost:3000");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+    next();
 })
 
 app.use(express.json()) // Middleware to parse JSON bodies
@@ -30,7 +29,7 @@ app.use('/api', require("./Routes/OrderData"));
 const start = async () => {
     try {
         await mongoDB();
-        app.listen(port, () => {
+        app.listen(process.env.PORT, () => {
             console.log(`Example app listening on port ${port}`)
         })
     } catch (err) {
